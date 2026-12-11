@@ -1,0 +1,28 @@
+name: Launch watch
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # public repo: Actions minutes are free; GitHub may start runs a few minutes late
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      # State lives in the Actions cache, not in git: no commit (and no Vercel build) per check.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/watch
+          key: watch-${{ github.run_id }}
+          restore-keys: watch-
+      - run: python watch.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/watch
+          key: watch-${{ github.run_id }}
