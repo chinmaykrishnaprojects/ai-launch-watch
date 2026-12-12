@@ -1,7 +1,7 @@
 name: Launch watch
 on:
   schedule:
-    - cron: "*/5 * * * *"   # public repo: Actions minutes are free; GitHub may start runs a few minutes late
+    - cron: "0 13 * * *"   # once a day (13:00 UTC); a 5-minute poll was low value
   workflow_dispatch:
 permissions:
   contents: read
