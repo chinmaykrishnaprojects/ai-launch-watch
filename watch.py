@@ -44,6 +44,12 @@ SOURCES = [
     ("Priors (Holter) data commits", "https://github.com/adamholter/priors/commits/main.atom", "links",
      r"<id>tag:github\.com,2008:Grit::Commit/([0-9a-f]{40})</id>"),
     ("Epoch benchmarking hub", "https://epoch.ai/benchmarks", "links", r'href="(/benchmarks/[a-z0-9\-]+)"'),
+] + [
+    # Open-weights labs ship on Hugging Face first, often hours before OpenRouter or any evaluator
+    # (DeepSeek V4.1 Flash 1214, Dec 14). The model card carries the lab's own scores.
+    (f"Hugging Face: {org}", f"https://huggingface.co/api/models?author={org}&sort=createdAt&direction=-1&limit=30", "hf", None)
+    for org in ("deepseek-ai", "moonshotai", "MiniMaxAI", "Qwen", "zai-org", "mistralai", "google", "openai",
+                "meta-llama", "nvidia", "xai-org")
 ]
 
 
@@ -97,6 +103,8 @@ def items(kind: str, url: str, pattern: str | None) -> set[str]:
         return {u for u, ok in zip(urls, live) if ok} or {"(none live yet)"}
     if kind == "openrouter":
         return {m["id"] for m in json.loads(body)["data"]}
+    if kind == "hf":
+        return {m["id"] for m in json.loads(body)}
     return set(re.findall(pattern, body))
 
 

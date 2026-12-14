@@ -1,7 +1,7 @@
 name: Launch watch
 on:
   schedule:
-    - cron: "0 13 * * *"   # once a day (13:00 UTC); a 5-minute poll was low value
+    - cron: "41 */2 * * *"   # every 2 hours: open-weights releases land on Hugging Face hours before anyone scores them
   workflow_dispatch:
 permissions:
   contents: read
